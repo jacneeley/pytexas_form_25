@@ -1,0 +1,20 @@
+{% extends 'main/base.html' %}
+
+{% block title %}
+Error Page. Sorry.
+{% endblock %}
+
+{% block content %}
+    <h1>ERROR</h1>
+    <p>You ended up here because something went wrong. Sorry...</p>
+    {% if errors % }
+    <ul class="error-list">
+        {% for field, error_list in errors.items %}
+            {% for error in error_list %}
+            <li>{{ field|title }}: {{ error.message }}</li>
+            {% endfor %}
+        {% endfor %}
+    </ul>
+    {% endif % }
+    <a href="/">Return</a>
+{% endblock %}
